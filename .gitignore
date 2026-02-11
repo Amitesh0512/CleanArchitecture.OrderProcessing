@@ -1,3 +1,10 @@
-bin/ obj/ .vs/ .vscode/ *.user
-*.db *.db-* .DS_Store
-packages/ *.nupkg
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+*.user
+*.db
+*.db-*
+.DS_Store
+packages/
+*.nupkg
