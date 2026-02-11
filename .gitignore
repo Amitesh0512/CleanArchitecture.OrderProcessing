@@ -1,0 +1,3 @@
+bin/ obj/ .vs/ .vscode/ *.user
+*.db *.db-* .DS_Store
+packages/ *.nupkg

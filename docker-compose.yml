@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  apigateway:
+    build: ./src/ApiGateway
+    ports: ["5000:8080"]
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ReverseProxy__Clusters__order-cluster__Destinations__destination1__Address=http://orderservice:8080
+      - ReverseProxy__Clusters__product-cluster__Destinations__destination1__Address=http://productservice:8080
+    depends_on: [orderservice, productservice]
+  orderservice:
+    build: ./src/OrderService
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+  productservice:
+    build: ./src/ProductService
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
